@@ -15,7 +15,7 @@ export const ProfReviewIndex = pc.index('prof-review-data');
 export const generateEmbeddings = async (text: string) : Promise<any> => {
   const response = await fetch("https://api-inference.huggingface.co/models/intfloat/multilingual-e5-large", {
     headers: {
-      Authorization: `Bearer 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`, "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.HF_TOKEN}`, "Content-Type": "application/json",
     }, method: "POST", body: JSON.stringify({inputs: text}),
   });
 
